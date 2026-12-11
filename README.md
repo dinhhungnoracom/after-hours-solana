@@ -6,6 +6,12 @@ After Hours helps Solana market analysts test how much a handful of high-volume 
 
 In the December 3–9 UTC sample, cbBTC/SOL falls from **#3 to #6** and WBTC/SOL rises from **#5 to #3** after their eight highest-volume hours are excluded. Both pools use SOL as the quote asset and trade on Meteora. Five of the 45 pool pairs reverse order in this sample. Current windows can produce a different result.
 
+## Screenshots
+
+![The historical Meteora comparison at eight excluded hours](docs/screenshots/meteora-comparison.jpg)
+
+![Computed findings, pool rankings and excluded hours](docs/screenshots/findings-and-ranks.jpg)
+
 ## Try it locally
 
 Requires Python 3.9 or newer. There are no package dependencies.

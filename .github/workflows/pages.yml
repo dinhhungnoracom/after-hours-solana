@@ -3,6 +3,9 @@ name: Publish After Hours
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'docs/**'
   workflow_dispatch:
   schedule:
     - cron: '7 * * * *'
