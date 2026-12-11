@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Local-only analytics server. Fetch one coherent 10-pool snapshot at a time."""
 import gzip, hashlib, json, os, re, threading, time, urllib.request, urllib.parse
+from urllib.error import HTTPError
 from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -41,6 +42,24 @@ def archive(snapshot):
         os.replace(temp, path)
     return snapshot_id
 
+def fetch_candles(url):
+    headers = {'Accept': 'application/json;version=20230203', 'User-Agent': 'AfterHours/1.0'}
+    if API_KEY:
+        headers['x-cg-demo-api-key' if API_TIER == 'demo' else 'x-cg-pro-api-key'] = API_KEY
+    request = urllib.request.Request(url, headers=headers)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                return json.load(response)
+        except HTTPError as error:
+            if error.code != 429 or attempt == 2:
+                raise
+            retry_after = error.headers.get('Retry-After', '')
+            delay = int(retry_after) if retry_after.isdecimal() else 60
+            if delay > 120:
+                raise
+            time.sleep(max(5, delay))
+
 def collect(now=None, fetch=None):
     now = time.time() if now is None else now
     end = int(now // 3600 * 3600)
@@ -50,18 +69,11 @@ def collect(now=None, fetch=None):
     out_hour, out_day = [], []
     for index, pool in enumerate(POOLS):
         if index and fetch is None:
-            time.sleep(1 if API_KEY else 8)
+            time.sleep(1 if API_KEY else 14)
         query = urllib.parse.urlencode({'aggregate': 1, 'limit': 200, 'before_timestamp': end, 'currency': 'usd', 'include_empty_intervals': 'true'})
         base = ('https://api.coingecko.com/api/v3/onchain' if API_TIER == 'demo' else 'https://pro-api.coingecko.com/api/v3/onchain') if API_KEY else 'https://api.geckoterminal.com/api/v2'
         url = base + '/networks/solana/pools/' + pool['address'] + '/ohlcv/hour?' + query
-        if fetch:
-            payload = fetch(url)
-        else:
-            headers = {'Accept':'application/json;version=20230203','User-Agent':'AfterHoursLocal/1.0'}
-            if API_KEY: headers['x-cg-demo-api-key' if API_TIER == 'demo' else 'x-cg-pro-api-key'] = API_KEY
-            req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=25) as response:
-                payload = json.load(response)
+        payload = (fetch or fetch_candles)(url)
         candles = payload['data']['attributes']['ohlcv_list']
         values = {}
         for candle in candles:

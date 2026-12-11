@@ -5,6 +5,7 @@ import json
 import shutil
 import sys
 from pathlib import Path
+from urllib.error import HTTPError
 from server import ROOT, collect, snapshot_bytes
 
 SITE_FILES = ('index.html', 'app.js', 'styles.css', 'data.json', 'locales.js',
@@ -61,7 +62,8 @@ def main():
     except Exception as exc:
         if args.command == 'seed':
             raise
-        print('Refresh failed. Keeping the last verified snapshot.', type(exc).__name__, file=sys.stderr)
+        reason = f'HTTP {exc.code}' if isinstance(exc, HTTPError) else type(exc).__name__
+        print('Refresh failed. Keeping the last verified snapshot.', reason, file=sys.stderr)
         previous = json.loads(latest.read_text()) if latest.exists() else {}
         manifest = {'snapshotId': previous.get('snapshotId'), 'error': True}
 
