@@ -4,6 +4,10 @@ After Hours helps Solana market analysts test how much a handful of high-volume 
 
 [Open the demo](https://dinhhungnoracom.github.io/after-hours-solana/) · [Replay December 3–9, 2026](https://dinhhungnoracom.github.io/after-hours-solana/?mode=history&hours=8)
 
+[Watch the 2:40 demo on YouTube](https://youtu.be/CE8UT13njIk) · [Read the build-in-public thread on X](https://x.com/bosua_handmade/status/2131359407158014174)
+
+The video walks through the historical replay, automatic findings, rolling and daily windows, snapshot sharing and restoration, and CSV export.
+
 In the December 3–9 UTC sample, cbBTC/SOL falls from **#3 to #6** and WBTC/SOL rises from **#5 to #3** after their eight highest-volume hours are excluded. Both pools use SOL as the quote asset and trade on Meteora. Five of the 45 pool pairs reverse order in this sample. Current windows can produce a different result.
 
 ## Screenshots

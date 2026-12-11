@@ -59,7 +59,7 @@ const translations = {
     methodKicker: "How it works",
     methodTitle: "One experiment, two rankings.",
     methodBody: "Each pool has 168 hourly candles from 03–09 Dec 2026 UTC. Sort hours by USD volume, remove the selected number, then add up what remains. Ranks are relative to these 10 pools.",
-    footerDemo: "Local analytics demo",
+    footerDemo: "Solana pool analytics",
     footerSource: "Data by",
     error: "Could not load local data. Run the local server as described in the README, then reload the page.",
     pageDescription: "Explore how removing the busiest trading hours changes the volume ranking of Solana pools.",
