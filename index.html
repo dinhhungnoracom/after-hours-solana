@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b26">
+    <meta name="description" content="Explore how removing the busiest trading hours changes the volume ranking of Solana pools.">
+    <title>After Hours — Solana pool volume</title>
+    <link rel="icon" type="image/png" href="./assets/favicon.png">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="After Hours, back to top" data-i18n-aria="brandLabel"><img class="brand-mark" src="./assets/after-hours-mark.png" alt="" width="44" height="44"><span>AFTER<br>HOURS</span></a>
+        <span class="header-meta"><span data-i18n="headerMeta">Solana pool analytics</span> <span class="meta-dot"></span> <span data-i18n="dateRange">—</span></span>
+        <div class="header-actions">
+          <label class="visually-hidden" for="language-select" data-i18n="languageLabel">Language</label>
+          <select class="language-select" id="language-select" name="language">
+            <option value="en" lang="en" selected>English</option>
+            <option value="vi" lang="vi">Tiếng Việt</option>
+            <option value="zh" lang="zh-Hans">简体中文</option>
+            <option value="hi" lang="hi">हिन्दी</option>
+            <option value="es" lang="es">Español</option>
+            <option value="ar" lang="ar">العربية</option>
+            <option value="fr" lang="fr">Français</option>
+          </select>
+          <a class="header-source" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer"><span data-i18n="source">Data by CoinGecko API</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="intro">
+          <div class="intro-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="eyebrow">The volume experiment</span> <span class="edition">01 / SOLANA</span></div>
+            <h1><span data-i18n="heroFirst">Remove the 8 busiest hours.</span><br><em data-i18n="heroSecond">Which pool changes rank?</em></h1>
+            <p><span data-i18n="heroLead">A week's volume can come from just a few hours. Drag the slider to remove the busiest hours from </span><strong data-i18n="heroStrong">each pool</strong><span data-i18n="heroEnd"> and watch the ranking change.</span></p>
+          </div>
+          <figure class="signal-figure" aria-labelledby="signal-heading">
+            <figcaption>
+              <span class="signal-kicker" data-i18n="signalKicker">168-hour profile</span>
+              <strong id="signal-heading" data-i18n="signalTitle">The volume inside the busiest hours</strong>
+              <span class="signal-subtitle" data-i18n="signalSubtitle">Share of each pool's weekly volume removed by the slider</span>
+            </figcaption>
+            <div class="signal-item">
+              <div class="signal-item-head"><img src="./assets/cbbtc.webp" alt="" width="38" height="38"><span>cbBTC / SOL</span><strong id="signal-cbbtc-percent">—</strong></div>
+              <div class="signal-track" id="signal-cbbtc-meter" role="meter" aria-labelledby="signal-cbbtc-name" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="signal-cbbtc-fill" class="signal-fill cb"></span></div>
+              <span id="signal-cbbtc-name" class="visually-hidden">cbBTC / SOL</span>
+            </div>
+            <div class="signal-item">
+              <div class="signal-item-head"><img src="./assets/wbtc.png" alt="" width="38" height="38"><span>WBTC / SOL</span><strong id="signal-wbtc-percent">—</strong></div>
+              <div class="signal-track" id="signal-wbtc-meter" role="meter" aria-labelledby="signal-wbtc-name" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="signal-wbtc-fill" class="signal-fill wb"></span></div>
+              <span id="signal-wbtc-name" class="visually-hidden">WBTC / SOL</span>
+            </div>
+            <p class="signal-source"><span data-i18n="source">Data by CoinGecko API</span> <span aria-hidden="true">·</span> <span data-i18n="oneSixtyEight">168 hours</span></p>
+          </figure>
+        </section>
+
+        <section class="data-status" aria-label="Data status"><div><strong id="data-status" role="status">Loading data…</strong><span id="data-window" dir="ltr"></span></div><label for="window-mode" id="window-label">Window</label><select id="window-mode"><option value="hourly">Rolling: last 168 completed hours</option><option value="daily">Daily: last 7 completed UTC days</option><option value="history">Historical replay · 3–9 Dec 2026 UTC</option></select></section>
+        <section class="experiment" aria-labelledby="experiment-title">
+          <div class="experiment-top">
+            <div>
+              <p class="section-kicker" data-i18n="experimentKicker">01 / Volume experiment</p>
+              <h2 id="experiment-title" data-i18n="experimentTitle">Same exchange. Same SOL quote.</h2>
+              <p data-i18n="experimentIntro">Compare cbBTC/SOL and WBTC/SOL on Meteora over the same 168 hours.</p>
+            </div>
+            <span class="window-badge"><span data-i18n="sevenDays">7 days</span> <span aria-hidden="true">↗</span> <span data-i18n="oneSixtyEight">168 hours</span></span>
+          </div>
+
+          <div class="compare-grid" id="compare-grid">
+            <article class="pool-card" data-pool="cbBTC">
+              <div class="pool-card-head"><span class="token-pair"><img src="./assets/cbbtc.webp" alt="" width="46" height="46" loading="lazy"><img class="quote-token" src="./assets/solana.jpg" alt="" width="23" height="23" loading="lazy"></span><div><h3>cbBTC <span>/ SOL</span></h3><span class="pool-dex">METEORA</span></div><span class="pool-card-id">01</span></div>
+              <div class="card-volume"><span class="card-caption" data-i18n="remainingVolume">Volume remaining</span><strong id="cbbtc-volume">—</strong></div>
+              <div class="card-foot"><span><span data-i18n="rank">Rank</span> <strong id="cbbtc-rank">—</strong> <span class="rank-baseline" data-i18n="outOfTen">/ 10 pools</span></span><span id="cbbtc-change" class="rank-change">—</span></div>
+              <a id="cbbtc-link" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="viewPool">View pool on GeckoTerminal</span> <span aria-hidden="true">↗</span></a>
+            </article>
+            <div class="versus" aria-hidden="true">VS</div>
+            <article class="pool-card" data-pool="WBTC">
+              <div class="pool-card-head"><span class="token-pair"><img src="./assets/wbtc.png" alt="" width="46" height="46" loading="lazy"><img class="quote-token" src="./assets/solana.jpg" alt="" width="23" height="23" loading="lazy"></span><div><h3>WBTC <span>/ SOL</span></h3><span class="pool-dex">METEORA</span></div><span class="pool-card-id">02</span></div>
+              <div class="card-volume"><span class="card-caption" data-i18n="remainingVolume">Volume remaining</span><strong id="wbtc-volume">—</strong></div>
+              <div class="card-foot"><span><span data-i18n="rank">Rank</span> <strong id="wbtc-rank">—</strong> <span class="rank-baseline" data-i18n="outOfTen">/ 10 pools</span></span><span id="wbtc-change" class="rank-change">—</span></div>
+              <a id="wbtc-link" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="viewPool">View pool on GeckoTerminal</span> <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+
+          <div class="control-panel">
+            <div class="control-head"><label for="hour-slider" data-i18n="sliderLabel">Remove the busiest hours</label><output for="hour-slider" id="hour-count">8 hours</output></div>
+            <input type="range" id="hour-slider" min="0" max="24" step="1" value="8" aria-valuetext="Remove the 8 highest-volume hours from each pool">
+            <div class="range-labels"><span data-i18n="keepAll">Keep all 168 hours</span><span data-i18n="eightHours">8 hours</span><span data-i18n="removeTwentyFour">Remove 24 hours</span></div>
+            <div class="control-note"><span class="live-dot"></span><p id="live-caption" aria-live="polite">Calculating ranks…</p><button type="button" id="reset-button"><span data-i18n="reset">Reset to 8 hours</span> <span aria-hidden="true">↗</span></button></div>
+          </div>
+        </section>
+
+        <section id="evidence" class="panel evidence" aria-labelledby="findings-title" hidden>
+          <div class="evidence-heading">
+            <h2 id="findings-title">Findings</h2>
+            <div class="evidence-actions">
+              <button type="button" id="share-snapshot">Copy snapshot link</button>
+              <button type="button" id="export-evidence">Export CSV</button>
+            </div>
+          </div>
+          <p id="share-status" role="status"></p>
+          <input id="share-link" type="url" readonly dir="ltr" hidden>
+          <dl id="findings"></dl>
+          <div class="evidence-pool">
+            <label for="focus-pool" id="focus-pool-label">Pool to inspect</label>
+            <select id="focus-pool"></select>
+            <p id="focus-result"></p>
+          </div>
+          <p id="evidence-limit" class="panel-intro"></p>
+        </section>
+
+        <section class="analysis-grid" aria-label="Detailed analysis" data-i18n-aria="analysisLabel">
+          <article class="panel ranking-panel">
+            <div class="panel-heading"><div><p class="section-kicker" data-i18n="rankingKicker">02 / Full sample</p><h2 data-i18n="rankingTitle">The ranking moves</h2></div><span class="panel-index" data-i18n="tenPools">10 pools</span></div>
+            <p class="panel-intro" data-i18n="rankingIntro">Apply the same busiest-hour rule to all 10 pools. Ranks use the USD volume remaining.</p>
+            <div class="table-wrap" role="region" aria-label="Volume ranking of ten Solana pools" data-i18n-aria="tableLabel" tabindex="0">
+              <table>
+                <thead><tr><th scope="col" data-i18n="rankHeader">Rank</th><th scope="col" data-i18n="poolHeader">Pool / exchange</th><th scope="col" data-i18n="volumeHeader">Volume remaining</th><th scope="col" data-i18n="changeHeader">Vs. original</th></tr></thead>
+                <tbody id="ranking-body"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <aside class="side-column">
+            <section class="panel hour-panel" aria-labelledby="hour-title">
+              <div class="panel-heading"><div><p class="section-kicker" data-i18n="chartKicker">03 / Hourly volume</p><h2 id="hour-title" data-i18n="chartTitle">Which hours disappeared?</h2></div><span class="panel-index">UTC</span></div>
+              <p class="panel-intro" data-i18n="chartIntro">Orange bars mark the highest-volume hours removed. Hover or tap a bar for its value.</p>
+              <div class="mini-chart"><div class="chart-label"><span class="legend-dot cb-dot"></span>cbBTC/SOL <span id="cbbtc-removed">—</span></div><div class="bar-chart" id="cbbtc-chart" role="img" aria-label="Hourly cbBTC volume on Meteora" data-i18n-aria="cbChartLabel"></div></div>
+              <div class="mini-chart"><div class="chart-label"><span class="legend-dot wb-dot"></span>WBTC/SOL <span id="wbtc-removed">—</span></div><div class="bar-chart" id="wbtc-chart" role="img" aria-label="Hourly WBTC volume on Meteora" data-i18n-aria="wbChartLabel"></div></div>
+              <p id="chart-detail" class="chart-detail" data-i18n="chartDetail">Hover or tap a bar to see its hour and volume.</p>
+            </section>
+            <section class="method-panel"><p class="section-kicker" data-i18n="methodKicker">How it works</p><h2 data-i18n="methodTitle">One experiment, two rankings.</h2><p data-i18n="methodBody">Each pool has 168 hourly candles from 03–09 Dec 2026 UTC. Sort hours by USD volume, remove the selected number, then add up what remains. Ranks are relative to these 10 pools.</p><span>COINGECKO / GECKOTERMINAL · SOLANA</span></section>
+          </aside>
+        </section>
+      </main>
+      <footer class="site-footer"><span>AFTER HOURS <span class="footer-sep">/</span> <span data-i18n="footerDemo">Solana pool analytics</span></span><span><span data-i18n="footerSource">Data by</span> <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">CoinGecko API ↗</a></span></footer>
+    </div>
+    <div id="error-message" role="alert" data-i18n="error" hidden>Could not load local data. Run the local server as described in the README, then reload the page.</div>
+  </body>
+</html>

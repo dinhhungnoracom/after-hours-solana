@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+.live-cache.json
+.live-cache.tmp
+.snapshots/
+__pycache__/
+.DS_Store
+_site/
